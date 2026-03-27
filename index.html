@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Panels */
+.panel{
+    height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* Background */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    z-index:-1;
+    transform:scale(1);
+}
+
+/* Content */
+.content{
+    max-width:700px;
+}
+
+h1{
+    font-size:60px;
+}
+
+p{
+    margin-top:20px;
+    color:#ccc;
+}
+
+/* CTA */
+.cta{
+    margin-top:30px;
+    padding:14px 30px;
+    border:1px solid white;
+    cursor:pointer;
+    display:inline-block;
+    transition:0.3s;
+}
+.cta:hover{
+    background:white;
+    color:black;
+}
+
+/* Sticky CTA */
+.sticky{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:white;
+    color:black;
+    padding:12px 20px;
+    font-weight:bold;
+    z-index:999;
+}
+
+/* SPEC SECTION */
+.spec-section{
+    position:relative;
+}
+
+.specs{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+.spec{
+    position:absolute;
+    padding:12px 20px;
+    border:1px solid white;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);
+    opacity:0;
+    transform:translateY(50px) scale(0.8);
+}
+
+/* Spec positions */
+#spec1{top:20%; left:20%;}
+#spec2{top:40%; right:15%;}
+#spec3{bottom:25%; left:25%;}
+#spec4{bottom:15%; right:20%;}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANEL 1 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738');"></div>
+    <div class="content">
+        <h1>The New Porsche</h1>
+        <p>Not just a car. A statement of dominance.</p>
+    </div>
+</section>
+
+<!-- PANEL 2 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');"></div>
+    <div class="content">
+        <h1>650 Horsepower</h1>
+        <p>Feel the raw energy in every second.</p>
+    </div>
+</section>
+
+<!-- SPEC POP OUT SECTION -->
+<section class="panel spec-section">
+
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d');"></div>
+
+    <div class="specs">
+        <div class="spec" id="spec1">⚡ 650 HP Engine</div>
+        <div class="spec" id="spec2">🚀 0–100 km/h in 2.7s</div>
+        <div class="spec" id="spec3">💰 ₹2.5 Crore (approx)</div>
+        <div class="spec" id="spec4">🇩🇪 Origin: Germany</div>
+    </div>
+
+</section>
+
+<!-- PANEL 3 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1549921296-3a6b0e0f0a2b');"></div>
+    <div class="content">
+        <h1>Precision Control</h1>
+        <p>Engineered for those who demand perfection.</p>
+    </div>
+</section>
+
+<!-- PANEL 4 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d');"></div>
+    <div class="content">
+        <h1>Luxury Interior</h1>
+        <p>Crafted to elevate every drive.</p>
+        <div class="cta">Reserve Now</div>
+    </div>
+</section>
+
+<div class="sticky">Book Test Drive</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* PANEL ANIMATION */
+document.querySelectorAll(".panel").forEach(panel=>{
+    gsap.from(panel.querySelector(".content"),{
+        opacity:0,
+        y:100,
+        duration:1,
+        scrollTrigger:{
+            trigger:panel,
+            start:"top center",
+            end:"top top",
+            scrub:true
+        }
+    });
+
+    gsap.to(panel.querySelector(".bg"),{
+        scale:1.2,
+        scrollTrigger:{
+            trigger:panel,
+            start:"top bottom",
+            end:"bottom top",
+            scrub:true
+        }
+    });
+});
+
+/* SPEC POP OUT */
+gsap.utils.toArray(".spec").forEach((el, i) => {
+    gsap.to(el, {
+        opacity:1,
+        y:0,
+        scale:1,
+        duration:1,
+        delay:i * 0.2,
+        scrollTrigger:{
+            trigger:".spec-section",
+            start:"top center",
+            end:"bottom center",
+            scrub:true
+        }
+    });
+});
+</script>
+
+</body>
+</html>
